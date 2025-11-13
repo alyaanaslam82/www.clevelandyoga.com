@@ -1,0 +1,37 @@
+{"tags":[{"id":"b3a0b75e-7e8a-4b0b-8509-120497850770","name":"google-analytics.widget.title","content":"
+<script async src=\ "https://www.googletagmanager.com/gtag/js?id=G-PX46SSLYN5\"></script>\n
+<script>
+    \
+    n
+    function gtag() {
+        dataLayer.push(arguments);
+    }\
+    n! function(w, a) {\
+            n
+            function config() {\
+                n gtag('config', 'G-PX46SSLYN5', {
+                    send_page_view: false
+                });\
+                n
+            }\
+            n\ n w.dataLayer = w.dataLayer || [];\
+            n\ n
+            if (w.consentPolicyManager && w.consentPolicyManager.initRan) {\
+                n
+                const {
+                    policy,
+                    defaultPolicy
+                } = w.consentPolicyManager.getCurrentConsentPolicy();\
+                n setConsent('default', evaluateConsentPolicy(policy, defaultPolicy));\
+                n
+            } else {\
+                n setConsent('default', {
+                    advertising: false,
+                    analytics: false,
+                    functional: false,
+                    waitForUpdate: 500
+                });\
+                n
+            }\
+            n\ n w.document.addEventListener(\"consentPolicyInitialized\", ({ detail }) => {\n                setConsent('update', evaluateConsentPolicy(detail.policy, detail.defaultPolicy));\n            });\n\n            w.document.addEventListener(\"consentPolicyChanged\", ({ detail }) => {\n                setConsent('update', detail.policy);\n            });\n\n            function evaluateConsentPolicy(policy, defaultPolicy) {\n              const { gdprEnforcedGeo } = w.wixTagManager.getConfig();\n                return defaultPolicy && gdprEnforcedGeo\n                    ? { ...policy, advertising: false, analytics: false }\n                    : policy\n            }\n\n            function setConsent(action, { advertising, analytics, functional, waitForUpdate }) {\n                gtag('consent', action, {\n                    'ad_storage': advertising ? 'granted' : 'denied',\n                    'ad_user_data': advertising ? 'granted' : 'denied',\n                    'ad_personalization': advertising ? 'granted' : 'denied',\n                    'analytics_storage': analytics ? 'granted' : 'denied',\n                    'functionality_storage': functional ? 'granted' : 'denied',\n                    'personalization_storage': 'granted',\n                    'security_storage': 'granted',\n                    ...waitForUpdate ? { 'wait_for_update': waitForUpdate } : {}\n                });\n            }\n\n        const hasInit = w.dataLayer.some(item => item[0] === 'js');\n        if (!hasInit) {\n            gtag('js', new Date());\n        }\n        \n        gtag('set', 'developer_id.dYzMzMD', true);\n\n            gtag('set', {'user_id': '65e2ecb7-cc7f-42fa-8323-d590106c8355'});\n\n        config()\n        w[a] = (w[a] && w[a].filter(c => c.name !== 'globalGtag')) || [];\n        w[a].push({\n            name: 'globalGtag',\n            report: gtag,\n            config: {\n                trackingId: 'G-PX46SSLYN5'\n            }\n        });\n    }(window,\"promoteAnalyticsChannels\")\n
+</script>\n","config":{"type":"googleAnalytics","trackingId":"G-PX46SSLYN5","ipAnonymization":false,"domain":"clevelandyoga.com","category":{},"shouldSendConsentSignals":true,"siteMemberOrVisitorId":"65e2ecb7-cc7f-42fa-8323-d590106c8355"},"position":"HEAD","loadOnce":true,"category":"analytics","domain":"clevelandyoga.com","pages":[]}],"errors":[],"config":{"consentPolicy":null,"geo":"PK","experiments":{"specs.tagManagerConfigOverrides":"true","specs.tagManagerRenderTagByPageID":"true","specs.tagManager.ReadLoadOnceFromTag":"true","specs.ignoreDisabledAppMarketTemplates":"false","specs.tagManagerEmbedScriptsFreeSites":"true","specs.cookieConsent.gtmDeferredDataLayerPush":"false","specs.tagManagerShouldUseDevCenterRuntimeReader":"true","specs.tagManagerRenderGoogleConsentModeTags":"true","specs.cookieConsent.OverrideUoUConsentVersion":"false","specs.tagManagerNewSiteEmbedsService":"true","specs.cookieConsent.CcpHostsIntegration":"true","specs.cookieConsent.CcpML_MigrationUoU":"true","specs.returnNonEssentialCustomEmbeds":"true"},"gdprEnforcedGeo":false}}
